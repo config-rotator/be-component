@@ -13,13 +13,9 @@ jobs:
   rotate-config:
     name: Rotate product config
     permissions:
-      actions: write
-    
+      actions: write 
     secrets:
       token: ${{ secrets.ROTATOR_TOKEN }}
-    
     uses: thetechcollective/gh-rotator/.github/workflows/dispatch.yml@experimental
-    
     with:
       product-repo: config-rotator/product-sample
-      product-workflow: .github/workflows/rotator.yml

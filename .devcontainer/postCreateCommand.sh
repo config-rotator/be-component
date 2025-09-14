@@ -40,7 +40,7 @@ gh extension install thetechcollective/gh-tt
 echo "$PREFIX Installing the lakruzz/gh-semver gh cli extension"
 gh extension install lakruzz/gh-semver
 echo "$PREFIX Installing the gh aliases"    
-gh alias import .gh_alias.yml --clobber
+gh alias import .devcontainer/.gh_alias.yml --clobber
 
 echo "$PREFIX SUCCESS"
 exit 0
