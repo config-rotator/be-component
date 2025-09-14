@@ -1,4 +1,4 @@
-name: Rotate Product Configuration
+name: Dispatch event to Rotate Product Configuration
 
 on:
   workflow_dispatch:  
