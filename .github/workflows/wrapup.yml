@@ -1,0 +1,49 @@
+
+name: Wrapup
+# This workflow is triggered on push to branches that begins with a number (issue-branches)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '[0-9]*'
+
+# No special permissions defined before we need them
+permissions:
+  contents: read
+
+jobs:
+
+  # Set the pending status on checks that this workflow will run
+  mark-pending:
+    name: Statuses
+    permissions:
+      statuses: write
+      contents: read
+    uses: lakruzz/workflows/.github/workflows/mark_pending.yml@stable
+    with:
+      statuses: |
+        Cspell
+        Markdownlint
+
+
+  cspel_check:
+    name: Spelling
+    needs: mark-pending
+    permissions:
+      statuses: write
+      contents: read
+    uses: lakruzz/workflows/.github/workflows/cspell_check.yml@stable
+    with:
+      context: Cspell
+
+  markdown_linting:
+    name: Linting
+    needs: mark-pending
+    permissions:
+      statuses: write
+      contents: read
+    uses: lakruzz/workflows/.github/workflows/markdown_linter.yml@stable
+    with:
+      config_file: .markdownlint-cli2.jsonc
+      context: Markdownlint

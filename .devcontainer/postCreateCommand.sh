@@ -37,8 +37,6 @@ fi
 
 echo "$PREFIX Installing the techcollective/gh-tt gh cli extension"
 gh extension install thetechcollective/gh-tt
-echo "$PREFIX Installing the lakruzz/gh-semver gh cli extension"
-gh extension install lakruzz/gh-semver
 echo "$PREFIX Installing the gh aliases"    
 gh alias import .devcontainer/.gh_alias.yml --clobber
 

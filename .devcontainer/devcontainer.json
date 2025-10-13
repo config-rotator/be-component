@@ -1,15 +1,29 @@
 {
 	"name": "Ubuntu",
 	"image": "mcr.microsoft.com/devcontainers/base:noble",
+    // Mount the workspace folder one level higher than the git repo
+    "workspaceMount": "source=${localWorkspaceFolder}/../,target=/workspaces,type=bind",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "mounts": [
+            "source=${localEnv:HOME},target=/localhome,type=bind,consistency=cached"
+    ],
 	"features": {
 		"ghcr.io/devcontainers/features/common-utils:2": {},
 		"ghcr.io/devcontainers/features/github-cli:1": {},
- 		"ghcr.io/devcontainers/features/python:1": {}
+        "ghcr.io/devcontainers/features/python:1": {},		
+		"ghcr.io/devcontainers-extra/features/npm-packages:1": {
+			"packages": [
+				"cspell",
+				"markdownlint-cli2"
+			]
+		}
 	},
 	"customizations": {
 		"vscode": {
 			"extensions": [
-				"ms-python.python"
+				"ms-python.python",
+				"streetsidesoftware.code-spell-checker",
+				"DavidAnson.vscode-markdownlint"
 			]	
 		}
 	},
@@ -18,7 +32,4 @@
 	"initializeCommand": "./.devcontainer/initializeCommand.sh",
 	"postCreateCommand": "./.devcontainer/postCreateCommand.sh"
 
-	// Mount the workspace folder one level higher than the git repo
-	//"workspaceMount": "source=${localWorkspaceFolder}/../,target=/workspaces,type=bind",
-	//"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}"
 }
